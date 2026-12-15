@@ -10,11 +10,14 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device
 $(call inherit-product, device/motorola/devon/device.mk)
 
-# Inherit some common infinity stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+# Axion flags (must be set before inheriting lineage common)
+TARGET_DISABLE_EPPE := true
+
+# Inherit some common axion stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := infinity_devon
+PRODUCT_NAME := lineage_devon
 PRODUCT_DEVICE := devon
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g32
@@ -27,10 +30,28 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=motorola/devon_g/devon:13/T2SNS33.73-22-3-19/565799-307aa:user/release-keys \
     DeviceProduct=devon_g
 
-INFINITY_MAINTAINER := Hades
-TARGET_HAS_UDFPS := false
-WITH_GAPPS := false
-TARGET_SUPPORTS_BLUR := true
+AXION_MAINTAINER := Hades
+AXION_PROCESSOR := Snapdragon_680
+
+AXION_CAMERA_REAR_INFO := 50,8,2
+AXION_CAMERA_FRONT_INFO := 16
+TARGET_INCLUDE_AXFX := true
+
+# safely disable libperfmgr without breaking boot (set to true)
+TARGET_DISABLES_LIBPERF ?= true
+
+# High Brightness Mode (HBM)
+HBM_SUPPORTED := false
+HBM_NODE := /sys/class/backlight/panel0-backlight/hbm_mode
+
+# doze flags
+# for devices with doze/sensor related issues 
+TARGET_NEEDS_DOZE_FIX := false
+
+
+# Camera information (multiple sensors supported)
+AXION_CAMERA_REAR_INFO := 50
+AXION_CAMERA_FRONT_INFO := 8
 
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.product.marketname=moto g32 \
