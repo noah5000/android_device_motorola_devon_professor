@@ -49,10 +49,6 @@ HBM_NODE := /sys/class/backlight/panel0-backlight/hbm_mode
 TARGET_NEEDS_DOZE_FIX := false
 
 
-# Camera information (multiple sensors supported)
-AXION_CAMERA_REAR_INFO := 50
-AXION_CAMERA_FRONT_INFO := 8
-
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.product.marketname=moto g32 \
     ro.infinity.soc=Snapdragon 680 \
