@@ -11,10 +11,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/motorola/devon/device.mk)
 
 # Inherit some common infinity stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := infinity_devon
+PRODUCT_NAME := lineage_devon
 PRODUCT_DEVICE := devon
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g32
@@ -27,9 +27,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=motorola/devon_g/devon:13/T2SNS33.73-22-3-19/565799-307aa:user/release-keys \
     DeviceProduct=devon_g
 
-INFINITY_MAINTAINER := Hades
+MISTOS_MAINTAINER := Hades
 TARGET_HAS_UDFPS := false
-WITH_GAPPS := false
+WITH_Gms := false
 TARGET_SUPPORTS_BLUR := true
 
 PRODUCT_SYSTEM_PROPERTIES += \
